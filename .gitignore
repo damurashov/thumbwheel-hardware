@@ -2,3 +2,5 @@ thumbwheel-hardware-backups/
 *-cache
 *.lck
 *.pdf
+*.svg
+_autosave*
