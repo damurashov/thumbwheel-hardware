@@ -67,6 +67,8 @@ def main():
                         default=Path("foldout.pdf"))
     parser.add_argument("--gap", type=float, default=5.0,
                         help="Gap between panels in mm")
+    parser.add_argument("--thickness", type=float, default=2.0,
+                        help="copperclad thickness, in mm")
 
     args = parser.parse_args()
 
@@ -113,18 +115,21 @@ def main():
         add_panel(back_tree, fw + args.gap, bv)
 
         # Fold line
-        ET.SubElement(
-            root,
-            f"{{{SVG_NS}}}path",
-            {
-                "d": f"M {fw + args.gap / 2} 0 "
-                     f"V {fh}",
-                "stroke": "black",
-                "stroke-width": "0.15",
-                "stroke-dasharray": "1,1",
-                "fill": "none",
-            }
-        )
+        # Fold lines (accounting for FR-4 thickness)
+        fold_x = fw + args.gap / 2
+
+        for x in (fold_x - (args.thickness / 2), fold_x + (args.thickness / 2)):
+            ET.SubElement(
+                root,
+                f"{{{SVG_NS}}}path",
+                {
+                    "d": f"M {x} 0 V {fh}",
+                    "stroke": "black",
+                    "stroke-width": "0.15",
+                    "stroke-dasharray": "1,1",
+                    "fill": "none",
+                }
+            )
 
         svg_data = ET.tostring(root, encoding="utf-8")
 
