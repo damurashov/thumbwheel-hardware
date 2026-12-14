@@ -98,21 +98,16 @@ def main():
         )
 
         def add_panel(tree, x, viewbox):
-            panel = ET.SubElement(
+            group = ET.SubElement(
                 root,
-                f"{{{SVG_NS}}}svg",
+                f"{{{SVG_NS}}}g",
                 {
-                    "x": str(x),
-                    "y": "0",
-                    "width": f"{fw}mm",
-                    "height": f"{fh}mm",
-                    "viewBox": viewbox,
-                    "preserveAspectRatio": "xMidYMid meet",
+                    "transform": f"translate({x}, 0)"
                 }
             )
 
             for child in list(tree.getroot()):
-                panel.append(child)
+                group.append(child)
 
         add_panel(front_tree, 0, fv)
         add_panel(back_tree, fw + args.gap, bv)
