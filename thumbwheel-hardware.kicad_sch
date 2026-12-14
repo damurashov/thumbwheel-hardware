@@ -4344,16 +4344,6 @@
 		)
 		(uuid "81521e5a-908d-487d-80c7-0df95f5c2e95")
 	)
-	(text "TODO DM check the pins' ordering"
-		(exclude_from_sim no)
-		(at 45.72 108.458 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d4af642d-090f-40ec-a757-69bceff144a4")
-	)
 	(junction
 		(at 33.02 146.05)
 		(diameter 0)
